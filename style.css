@@ -1,0 +1,161 @@
+/* --- Estilos Generales y Fondo --- */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden; /* Evita que los corazones creen barras de desplazamiento */
+}
+
+/* --- Tarjeta Principal --- */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #555;
+    font-size: 1rem;
+}
+
+/* --- Botón de Sorpresa --- */
+button {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #ff3355;
+}
+
+/* --- Contador de Tiempo --- */
+.contador-container {
+    background: rgba(214, 51, 132, 0.05);
+    border: 1px dashed #d63384;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+.contador-container h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d63384;
+}
+
+#contador {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #444;
+}
+
+/* --- Estilos del Collage Polaroid --- */
+.collage {
+    position: relative;
+    height: 240px;
+    margin: 30px 0;
+}
+
+.photo {
+    background: white;
+    padding: 10px 10px 30px 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 130px;
+    position: absolute;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #eee;
+}
+
+.photo img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover; /* Mantiene la proporción de tus fotos */
+}
+
+/* Posiciones desordenadas para el estilo collage */
+.p1 { left: 10px; top: 0; transform: rotate(-12deg); }
+.p2 { right: 10px; top: 10px; transform: rotate(8deg); z-index: 2; }
+.p3 { left: 50%; transform: translateX(-50%) rotate(-3deg); top: 80px; z-index: 3; }
+
+.photo:hover {
+    transform: scale(1.15) rotate(0deg) translateX(-45%);
+    z-index: 10;
+}
+
+/* --- Mensajes y Animaciones --- */
+.dedicatoria {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #d63384;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.fade-in {
+    display: block !important;
+    animation: aparecer 1.2s ease-out forwards;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* --- Corazones Animados --- */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    pointer-events: none; /* Para que no interfieran con los clics */
+    z-index: 1;
+    animation: moveUp 4s linear forwards;
+}
+
+@keyframes moveUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
